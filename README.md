@@ -3,9 +3,9 @@
 A 2D desktop chess game built from scratch in **C#** using the **MonoGame** framework. The project focuses on clean object-oriented piece architecture, grid-based board state management, and real-time move validation with check detection. **No code in this project was generated using AI** — every line was written manually from scratch.
 
 ![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?style=flat&logo=dotnet)
-![C#](https://img.shields.io/badge/C%23-13-239120?style=flat&logo=csharp)
+![C#](https://img.shields.io/badge/13-239120?style=flat&label=C%23)
 ![MonoGame](https://img.shields.io/badge/MonoGame-3.8-E73C00?style=flat)
-![Human Written](https://img.shields.io/badge/Code-100%25%20Human--Written-brightgreen?style=flat)
+![Human Written](https://img.shields.io/badge/Code-Human--Written-brightgreen?style=flat)
 
 ---
 
