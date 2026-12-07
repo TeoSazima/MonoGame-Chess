@@ -167,12 +167,6 @@ public class Game1 : Game
  
         #endregion
         
-        // TEST 
-        // Rook TESTROOK = new Rook(new Vector2(3, 3), false, _blackRookTexture); 
-        // Board.Grid[3, 3] = TESTROOK;
- 
- 
- 
         // TODO: use this.Content to load your game content here
     }
  
