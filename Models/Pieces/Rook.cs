@@ -10,7 +10,7 @@ public class Rook : ChessPiece
     {
     }
 
-    public override List<Vector2> GetPossibleMoves()
+    public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)
     {
         List<Vector2> moves = new();
         
@@ -20,9 +20,9 @@ public class Rook : ChessPiece
             {
                 if (Position.X - i >= 0)
                 {
-                    if (Board.Grid[(int)Position.X - i, (int)Position.Y]?.IsWhite == IsWhite) break;
+                    if (grid[(int)Position.X - i, (int)Position.Y]?.IsWhite == IsWhite) break;
 
-                    if (Board.Grid[(int)Position.X - i, (int)Position.Y]?.IsWhite != IsWhite && Board.Grid[(int)Position.X - i, (int)Position.Y] != null)
+                    if (grid[(int)Position.X - i, (int)Position.Y]?.IsWhite != IsWhite && grid[(int)Position.X - i, (int)Position.Y] != null)
                     {
                         moves.Add(new Vector2(Position.X - i, Position.Y));
                         break;
@@ -37,9 +37,9 @@ public class Rook : ChessPiece
                     {
                         if (Position.X + i <= 7)
                         {
-                            if (Board.Grid[(int)Position.X + i, (int)Position.Y]?.IsWhite == IsWhite) break;
+                            if (grid[(int)Position.X + i, (int)Position.Y]?.IsWhite == IsWhite) break;
         
-                            if (Board.Grid[(int)Position.X + i, (int)Position.Y]?.IsWhite != IsWhite && Board.Grid[(int)Position.X + i, (int)Position.Y] != null)
+                            if (grid[(int)Position.X + i, (int)Position.Y]?.IsWhite != IsWhite && grid[(int)Position.X + i, (int)Position.Y] != null)
                             {
                                 moves.Add(new Vector2(Position.X + i, Position.Y));
                                 break;
@@ -57,9 +57,9 @@ public class Rook : ChessPiece
             {
                 if (Position.Y - i >= 0)
                 {
-                    if (Board.Grid[(int)Position.X, (int)Position.Y - i]?.IsWhite == IsWhite) break;
+                    if (grid[(int)Position.X, (int)Position.Y - i]?.IsWhite == IsWhite) break;
         
-                    if (Board.Grid[(int)Position.X, (int)Position.Y - i]?.IsWhite != IsWhite && Board.Grid[(int)Position.X, (int)Position.Y - i] != null)
+                    if (grid[(int)Position.X, (int)Position.Y - i]?.IsWhite != IsWhite && grid[(int)Position.X, (int)Position.Y - i] != null)
                     {
                         moves.Add(new Vector2(Position.X, Position.Y - i));
                         break;
@@ -74,9 +74,9 @@ public class Rook : ChessPiece
             {
                 if (Position.Y + i <= 7)
                 {
-                    if (Board.Grid[(int)Position.X, (int)Position.Y + i]?.IsWhite == IsWhite) break;
+                    if (grid[(int)Position.X, (int)Position.Y + i]?.IsWhite == IsWhite) break;
         
-                    if (Board.Grid[(int)Position.X, (int)Position.Y + i]?.IsWhite != IsWhite && Board.Grid[(int)Position.X, (int)Position.Y + i] != null)
+                    if (grid[(int)Position.X, (int)Position.Y + i]?.IsWhite != IsWhite && grid[(int)Position.X, (int)Position.Y + i] != null)
                     {
                         moves.Add(new Vector2(Position.X, Position.Y + i));
                         break;

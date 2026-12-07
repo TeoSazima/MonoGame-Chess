@@ -12,11 +12,10 @@ public static class Board{
 #nullable enable 
     public static ChessPiece?[,] Grid = new ChessPiece[8, 8];
 
-    public static List<ChessPiece> AllChessPieces = new();
-    public static List<ShadowPiece> AllShadowPieces = new();
-
+    public static ShadowPiece?[,] ShadowGrid = new ShadowPiece[8, 8];
+    
     public static ChessPiece?[,] FutureGrid = new ChessPiece[8, 8];
-    public static List<ChessPiece> FutureAllChessPieces = new();
+
 
 
     
@@ -24,7 +23,7 @@ public static class Board{
 
 
     // POS OF [0,0] ON THE BOARD IN PIXELS
-    public static readonly Vector2 TOPLEFT = new Vector2((1920-512)/2 , (1080-512)/2 );
+    public static readonly Vector2 TopLeft = new Vector2((1920-512)/2 , (1080-512)/2 );
     
     public static ChessPiece CurrentlySelectedPiece { get; set; } = null!;
 
@@ -33,103 +32,142 @@ public static class Board{
     public static Texture2D texture;
 
 
-    private static bool[,] underAttackByWhite = new bool[8, 8];
-    private static bool[,] underAttackByBlack = new bool[8, 8];
+    private static bool[,] _underAttackByWhite = new bool[8, 8];
+    private static bool[,] _underAttackByBlack = new bool[8, 8];
 
+    #region HELP METHODS
 
-    public static bool whiteKingUnderCheck(List<ChessPiece> ChessPieces)
+    public static void Clear(ChessPiece[,] Grid) // FOR FUTURE-GRID 
     {
-
-        ChessPiece? whiteKing = ChessPieces.FirstOrDefault(p => p is King && p.IsWhite);
-        if (whiteKing == null) return false;
-
-        if (underAttackByWhite[(int)whiteKing.Position.X, (int)whiteKing.Position.Y])
-            return true;
-
-        return false;
+        for (int x = 0; x < 8; x++)
+        {
+            for (int y = 0; y < 8; y++)
+            {
+                Grid[x,y] = null;
+            }
+        }
+    }
+    
+    public static void Clear(ShadowPiece[,] Grid) // FOR SHADOW-GRID
+    {
+                for (int x = 0; x < 8; x++)
+                {
+                    for (int y = 0; y < 8; y++)
+                    {
+                        Grid[x,y] = null;
+                    }
+                }
     }
 
-    public static bool blackKingUnderCheck(List<ChessPiece> ChessPieces)
+    #endregion
+
+    public static Vector2 GetKingPos(ChessPiece[,] grid, bool isWhite)
     {
+        for (int x = 0; x < 8; x++)
+        {
+            for (int y = 0; y < 8; y++)
+            {
+                if (grid[x, y] is King && grid[x, y].IsWhite == isWhite)
+                    return new Vector2(x,y);
+            }
+        }
+        
+        return Vector2.Zero;
+    }
+    public static bool OwnKingUnderCheck(ChessPiece[,] grid, bool isWhite)
+    {
+        Vector2 kingPos = Board.GetKingPos(grid,isWhite);
 
+        return GetAttackStatus(kingPos, isWhite);
+    }
+   
 
-        ChessPiece? blackKing = ChessPieces.FirstOrDefault(p => p is King && p.IsWhite);
-        if (blackKing == null) return false;
-
-            if (underAttackByWhite[(int)blackKing.Position.X, (int)blackKing.Position.Y])
-                return true;
-
-            return false;
-            
+    public static bool GetAttackStatus(Vector2 kingPos, bool isWhite)
+    {
+        return isWhite ? _underAttackByBlack[(int)kingPos.X, (int)kingPos.Y] : _underAttackByWhite[(int)kingPos.X, (int)kingPos.Y];
     }
 
-    public static bool GetAttackStatus(Vector2 pos, bool isWhite)
-    {
-        return isWhite ? underAttackByBlack[(int)pos.X, (int)pos.Y] : underAttackByWhite[(int)pos.X, (int)pos.Y];
-    }
-
-    public static void UpdateAttackStatus()
+    public static void UpdateAttackStatus(ChessPiece[,] grid)
     {
 
         for (int i = 0; i < 8; i++)
         {
             for (int j = 0; j < 8; j++)
             {
-                underAttackByWhite[j, i] = false;
-                underAttackByBlack[j, i] = false;   
+                _underAttackByWhite[j, i] = false;
+                _underAttackByBlack[j, i] = false;   
             }
         }
-        
-        
-        foreach (var p in AllChessPieces)
+
+        for (int x = 0; x < 8; x++)
         {
-            List<Vector2> moves = p.GetSquaresUnderAttack();
-
-            switch (p.IsWhite)
+            for (int y = 0; y < 8; y++)
             {
-                case true:
-                    foreach (var move in moves)
+                if (grid[x, y] != null)
+                {
+                    List<Vector2> moves = grid[x, y].GetSquaresUnderAttack(grid);
+
+                    switch (grid[x, y].IsWhite)
                     {
-                        underAttackByWhite[(int)move.X,(int)move.Y] = true;
-                    }
-                    break;
+                        case true:
+                            foreach (var move in moves)
+                            {
+                                _underAttackByWhite[(int)move.X,(int)move.Y] = true;
+                            }
+                            break;
                 
-                case false:
-                    foreach (var move in moves)
-                    {
-                        underAttackByBlack[(int)move.X,(int)move.Y] = true;
-                    }
-                    break;
+                        case false:
+                            foreach (var move in moves)
+                            {
+                                _underAttackByBlack[(int)move.X,(int)move.Y] = true;
+                            }
+                            break;
                 
+                    }
+                }
             }
         }
-    } 
+    }
 
 
 
+
+    #region  DRAW METHODS
+
+    
 
 
     public static void DrawAllPieces(SpriteBatch spriteBatch)
     {
-        foreach (var p in AllChessPieces)
+        for (int x = 0; x < 8; x++)
         {
-            p.DrawPiece(spriteBatch);
+            for (int y = 0; y < 8; y++)
+            {
+                Grid[x,y]?.DrawPiece(spriteBatch);
+            }
         }
     }
 
     public static void DrawAllShadowPieces(SpriteBatch spriteBatch)
     {
-        foreach (var sp in AllShadowPieces)
+
+        for (int x = 0; x < 8; x++)
         {
-            sp.Draw(spriteBatch);
+            for (int y = 0; y < 8; y++)
+            {
+                ShadowGrid[x,y]?.Draw(spriteBatch);
+            }
         }
     }
     
     public static void DrawAllShadowPiecesHitboxes(SpriteBatch spriteBatch)
     {
-        foreach (var sp in AllShadowPieces)
-        { 
-            sp.DrawHitbox(spriteBatch);
+        for (int x = 0; x < 8; x++)
+        {
+            for (int y = 0; y < 8; y++)
+            {
+                ShadowGrid[x,y]?.DrawHitbox(spriteBatch);
+            }
         }
     }
     
@@ -141,12 +179,14 @@ public static class Board{
 
     public static void EraseHitboxes(SpriteBatch spriteBatch)
     {
-        foreach (var p in AllChessPieces)
+        for (int x = 0; x < 8; x++)
         {
-            p.EraseHitbox(spriteBatch);
+            for (int y = 0; y < 8; y++)
+            {
+                Grid[x,y]?.EraseHitbox(spriteBatch);
+            }
         }
-
     }
-
+    #endregion
 
 }

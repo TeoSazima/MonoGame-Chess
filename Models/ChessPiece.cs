@@ -38,12 +38,12 @@ public abstract class ChessPiece
         Bounds = new Rectangle((int)TOPLEFT.X + (int)Position.X * 64, (int)TOPLEFT.Y + (int)Position.Y * 64, 64, 64);
     }
 
-    public virtual List<Vector2> GetSquaresUnderAttack()
+    public virtual List<Vector2> GetSquaresUnderAttack(ChessPiece[,] grid)
     {
-        return GetPossibleMoves();
+        return GetPossibleMoves(grid);
     }
 
-    public abstract List<Vector2> GetPossibleMoves();
+    public abstract List<Vector2> GetPossibleMoves(ChessPiece[,] grid);
 
     public void DrawHitbox(SpriteBatch spriteBatch)
     {

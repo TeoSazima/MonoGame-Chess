@@ -15,7 +15,7 @@ public class King : ChessPiece{
 
 
 
-    public override List<Vector2> GetPossibleMoves()
+    public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)
     {
         var moves = new List<Vector2>();
         
@@ -32,7 +32,7 @@ public class King : ChessPiece{
                 if(j == (int)Position.Y && i == (int)Position.X) continue;
                 
                 // CHECKS FOR PIECE OF SAME COLOR
-                if(Board.Grid[i, j] != null && Board.Grid[i, j].IsWhite == IsWhite) continue;
+                if(grid[i, j] != null && grid[i, j].IsWhite == IsWhite) continue;
                 
 
                 // CHECKS FOR POSITON UNDER CHECK

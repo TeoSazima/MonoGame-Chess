@@ -10,7 +10,7 @@ public class Knight : ChessPiece
     {
     }
 
-    public override List<Vector2> GetPossibleMoves()
+    public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)
     {
         //throw new System.NotImplementedException();
         return new List<Vector2>();

@@ -11,7 +11,7 @@ public class Pawn : ChessPiece
     {
     }
 
-    public override List<Vector2> GetPossibleMoves()
+    public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)
     {
         var moves = new List<Vector2>();
 
@@ -19,45 +19,45 @@ public class Pawn : ChessPiece
         {
             case true:
                 // MOVEMENT FORWARD
-                if (Board.Grid[(int)Position.X, (int)Position.Y - 1] == null)
+                if (grid[(int)Position.X, (int)Position.Y - 1] == null)
                     moves.Add(new Vector2((int)Position.X, (int)Position.Y - 1));
                 if(_isFirstMove)
-                    if (Board.Grid[(int)Position.X, (int)Position.Y - 2] == null && Board.Grid[(int)Position.X, (int)Position.Y - 1] == null) 
+                    if (grid[(int)Position.X, (int)Position.Y - 2] == null && grid[(int)Position.X, (int)Position.Y - 1] == null) 
                         moves.Add(new Vector2((int)Position.X, (int)Position.Y - 2));
 
                 // MOVEMENT FOR TAKING ANOTHER PIECE
                 if(Position.X is > 0 and <= 7) // CHECKS ONLY INSIDE THE BOARD
-                    if(Board.Grid[(int)Position.X - 1, (int)Position.Y - 1] != null && IsWhite != Board.Grid[(int)Position.X - 1, (int)Position.Y - 1]?.IsWhite)
+                    if(grid[(int)Position.X - 1, (int)Position.Y - 1] != null && IsWhite != grid[(int)Position.X - 1, (int)Position.Y - 1]?.IsWhite)
                         moves.Add(new Vector2((int)Position.X - 1, (int)Position.Y - 1));
                 
                 if(Position.X is >= 0 and < 7) // CHECKS ONLY INSIDE THE BOARD
-                    if (Board.Grid[(int)Position.X + 1, (int)Position.Y - 1] != null && IsWhite != Board.Grid[(int)Position.X + 1, (int)Position.Y - 1]?.IsWhite) 
+                    if (grid[(int)Position.X + 1, (int)Position.Y - 1] != null && IsWhite != grid[(int)Position.X + 1, (int)Position.Y - 1]?.IsWhite) 
                         moves.Add(new Vector2((int)Position.X + 1, (int)Position.Y - 1));
 
                 break;
             
             case false:
                 // MOVEMENT FORWARD
-                if(Board.Grid[(int)Position.X, (int)Position.Y+1] == null) 
+                if(grid[(int)Position.X, (int)Position.Y+1] == null) 
                     moves.Add(new Vector2((int)Position.X, (int)Position.Y + 1)); 
                 if(_isFirstMove)
-                    if(Board.Grid[(int)Position.X, (int)Position.Y+2] == null && Board.Grid[(int)Position.X, (int)Position.Y + 1] == null) 
+                    if(grid[(int)Position.X, (int)Position.Y+2] == null && grid[(int)Position.X, (int)Position.Y + 1] == null) 
                         moves.Add(new Vector2((int)Position.X, (int)Position.Y + 2)); 
                 
                 // MOVEMENT FOR TAKING ANOTHER PIECE
                 if(Position.X is > 0 and <= 7) // CHECKS ONLY INSIDE THE BOARD
-                    if(Board.Grid[(int)Position.X - 1, (int)Position.Y + 1] != null && IsWhite != Board.Grid[(int)Position.X - 1, (int)Position.Y + 1]?.IsWhite)
+                    if(grid[(int)Position.X - 1, (int)Position.Y + 1] != null && IsWhite != grid[(int)Position.X - 1, (int)Position.Y + 1]?.IsWhite)
                         moves.Add(new Vector2((int)Position.X - 1, (int)Position.Y + 1));
                 
                 if(Position.X is >= 0 and < 7) // CHECKS ONLY INSIDE THE BOARD
-                    if (Board.Grid[(int)Position.X + 1, (int)Position.Y + 1] != null && IsWhite != Board.Grid[(int)Position.X + 1, (int)Position.Y + 1]?.IsWhite)
+                    if (grid[(int)Position.X + 1, (int)Position.Y + 1] != null && IsWhite != grid[(int)Position.X + 1, (int)Position.Y + 1]?.IsWhite)
                         moves.Add(new Vector2((int)Position.X + 1, (int)Position.Y + 1));
                 break;
         }
         return moves;
     }
 
-    public override List<Vector2> GetSquaresUnderAttack()
+    public override List<Vector2> GetSquaresUnderAttack(ChessPiece[,] grid)
     {
         List<Vector2> moves = new();
         

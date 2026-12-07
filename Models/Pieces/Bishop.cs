@@ -10,7 +10,7 @@ public class Bishop : ChessPiece
     {
     }
 
-    public override List<Vector2> GetPossibleMoves()
+    public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)
     {
         List<Vector2> moves = new();
         
@@ -19,9 +19,9 @@ public class Bishop : ChessPiece
         {
             if (Position.X - i >= 0 && Position.Y - i >= 0)
             {
-                if (Board.Grid[(int)Position.X - i, (int)Position.Y - i]?.IsWhite == IsWhite) break;
+                if (grid[(int)Position.X - i, (int)Position.Y - i]?.IsWhite == IsWhite) break;
                 
-                if (Board.Grid[(int)Position.X - i, (int)Position.Y - i]?.IsWhite != IsWhite && Board.Grid[(int)Position.X - i, (int)Position.Y - i] != null)
+                if (grid[(int)Position.X - i, (int)Position.Y - i]?.IsWhite != IsWhite && grid[(int)Position.X - i, (int)Position.Y - i] != null)
                 {
                     moves.Add(new Vector2(Position.X - i, Position.Y - i));
                     break;
@@ -35,9 +35,9 @@ public class Bishop : ChessPiece
         {
             if (Position.X + i <= 7 && Position.Y - i >= 0)
             {
-                if (Board.Grid[(int)Position.X + i, (int)Position.Y - i]?.IsWhite == IsWhite) break;
+                if (grid[(int)Position.X + i, (int)Position.Y - i]?.IsWhite == IsWhite) break;
                 
-                if (Board.Grid[(int)Position.X + i, (int)Position.Y - i]?.IsWhite != IsWhite && Board.Grid[(int)Position.X + i, (int)Position.Y - i] != null)
+                if (grid[(int)Position.X + i, (int)Position.Y - i]?.IsWhite != IsWhite && grid[(int)Position.X + i, (int)Position.Y - i] != null)
                 {
                     moves.Add(new Vector2(Position.X + i, Position.Y - i));
                     break;
@@ -51,9 +51,9 @@ public class Bishop : ChessPiece
         {
             if (Position.X - i >= 0 && Position.Y + i <= 7)
             {
-                if (Board.Grid[(int)Position.X - i, (int)Position.Y + i]?.IsWhite == IsWhite) break;
+                if (grid[(int)Position.X - i, (int)Position.Y + i]?.IsWhite == IsWhite) break;
                 
-                if (Board.Grid[(int)Position.X - i, (int)Position.Y + i]?.IsWhite != IsWhite && Board.Grid[(int)Position.X + i, (int)Position.Y + i] != null)
+                if (grid[(int)Position.X - i, (int)Position.Y + i]?.IsWhite != IsWhite && grid[(int)Position.X - i, (int)Position.Y + i] != null)
                 {
                     moves.Add(new Vector2(Position.X - i, Position.Y + i));
                     break;
@@ -70,9 +70,9 @@ public class Bishop : ChessPiece
         {
             if (Position.X + i <= 7 && Position.Y + i <= 7)
             {
-                if (Board.Grid[(int)Position.X + i, (int)Position.Y + i]?.IsWhite == IsWhite) break;
+                if (grid[(int)Position.X + i, (int)Position.Y + i]?.IsWhite == IsWhite) break;
                 
-                if (Board.Grid[(int)Position.X + i, (int)Position.Y + i]?.IsWhite != IsWhite && Board.Grid[(int)Position.X + i, (int)Position.Y + i] != null)
+                if (grid[(int)Position.X + i, (int)Position.Y + i]?.IsWhite != IsWhite && grid[(int)Position.X + i, (int)Position.Y + i] != null)
                 {
                     moves.Add(new Vector2(Position.X + i, Position.Y + i));
                     break;

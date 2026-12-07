@@ -77,48 +77,39 @@ public class Game1 : Game
 
         King WKing = new King(new Vector2(4, 7), true, _whiteKingTexture);
         Board.Grid[4, 7] = WKing;
-        Board.AllChessPieces.Add(WKing);
 
         Queen WQueen = new Queen(new Vector2(3, 7), true, _whiteQueenTexture);
         Board.Grid[3, 7] = WQueen;
-        Board.AllChessPieces.Add(WQueen);
 
         // ROOKS
 
         Rook WRookLeft = new Rook(new Vector2(0, 7), true, _whiteRookTexture);
         Board.Grid[0, 7] = WRookLeft;
-        Board.AllChessPieces.Add(WRookLeft);
 
         Rook WRookRight = new Rook(new Vector2(7, 7), true, _whiteRookTexture);
         Board.Grid[7, 7] = WRookRight;
-        Board.AllChessPieces.Add(WRookRight);
 
         // KNIGHTS
 
         Knight WKnightLeft = new Knight(new Vector2(1, 7), true, _whiteKnightTexture);
         Board.Grid[1, 7] = WKnightLeft;
-        Board.AllChessPieces.Add(WKnightLeft);
 
         Knight WKnightRight = new Knight(new Vector2(6, 7), true, _whiteKnightTexture);
         Board.Grid[6, 7] = WKnightRight;
-        Board.AllChessPieces.Add(WKnightRight);
 
         // BISHOPS
 
         Bishop WBishopLeft = new Bishop(new Vector2(2, 7), true, _whiteBishopTexture);
         Board.Grid[2, 7] = WBishopLeft;
-        Board.AllChessPieces.Add(WBishopLeft);
 
         Bishop WBishopRight = new Bishop(new Vector2(5, 7), true, _whiteBishopTexture);
         Board.Grid[5, 7] = WBishopRight;
-        Board.AllChessPieces.Add(WBishopRight);
 
         // PAWNS
         for (int i = 0; i < 8; i++)
         {
             Pawn WPawn = new Pawn(new Vector2(i, 6), true, _whitePawnTexture);
             Board.Grid[i, 6] = WPawn;
-            Board.AllChessPieces.Add(WPawn);
         }
 
         
@@ -138,41 +129,33 @@ public class Game1 : Game
  
         King BKing = new King(new Vector2(4, 0), false, _blackKingTexture);
         Board.Grid[4, 0] = BKing;
-        Board.AllChessPieces.Add(BKing);
  
         Queen BQueen = new Queen(new Vector2(3, 0), false, _blackQueenTexture);
         Board.Grid[3, 0] = BQueen;
-        Board.AllChessPieces.Add(BQueen);
  
         // ROOKS
 
         Rook BRookLeft = new Rook(new Vector2(0, 0), false, _blackRookTexture);
         Board.Grid[0, 0] = BRookLeft;
-        Board.AllChessPieces.Add(BRookLeft);
  
         Rook BRookRight = new Rook(new Vector2(7, 0), false, _blackRookTexture);
         Board.Grid[7, 0] = BRookRight;
-        Board.AllChessPieces.Add(BRookRight);
  
         // KNIGHTS
 
         Knight BKnightLeft = new Knight(new Vector2(1, 0), false, _blackKnightTexture);
         Board.Grid[1, 0] = BKnightLeft;
-        Board.AllChessPieces.Add(BKnightLeft);
  
         Knight BKnightRight = new Knight(new Vector2(6, 0), false, _blackKnightTexture);
         Board.Grid[6, 0] = BKnightRight;
-        Board.AllChessPieces.Add(BKnightRight);
  
         // BISHOPS
 
         Bishop BBishopLeft = new Bishop(new Vector2(2, 0), false, _blackBishopTexture);
         Board.Grid[2, 0] = BBishopLeft;
-        Board.AllChessPieces.Add(BBishopLeft);
  
         Bishop BBishopRight = new Bishop(new Vector2(5, 0), false, _blackBishopTexture);
         Board.Grid[5, 0] = BBishopRight;
-        Board.AllChessPieces.Add(BBishopRight);
  
         // PAWNS
         
@@ -180,15 +163,13 @@ public class Game1 : Game
         {
             Pawn BPawn = new Pawn(new Vector2(i, 1), false, _blackPawnTexture);
             Board.Grid[i, 1] = BPawn;
-            Board.AllChessPieces.Add(BPawn);
         }
  
         #endregion
         
         // TEST 
-        Rook TESTROOK = new Rook(new Vector2(3, 3), false, _blackRookTexture); 
-        Board.Grid[3, 3] = TESTROOK;
-        Board.AllChessPieces.Add(TESTROOK);
+        // Rook TESTROOK = new Rook(new Vector2(3, 3), false, _blackRookTexture); 
+        // Board.Grid[3, 3] = TESTROOK;
  
  
  
@@ -208,85 +189,84 @@ public class Game1 : Game
 
             Vector2 mousePosition = Mouse.GetState().Position.ToVector2();
 
-            foreach(var sp in Board.AllShadowPieces)
+
+            for (int x = 0; x < 8; x++)
             {
 
-                if (sp.Bounds.Contains(mousePosition))
+                for (int y = 0; y < 8; y++)
                 {
-                    Vector2 piece = Board.CurrentlySelectedPiece.Position;
-                    
-                    Board.AllChessPieces.RemoveAll(x => x.Position == sp.Position);
-                    Board.CurrentlySelectedPiece.Move(sp.Position);
-                    
-                    Board.Grid[(int)sp.Position.X, (int)sp.Position.Y] = Board.CurrentlySelectedPiece;
-                    Board.Grid[(int)piece.X, (int)piece.Y] = null;
-
-                    
-                    Board.AllShadowPieces.Clear();
-                    Board.CurrentlySelectedPiece = null;
-                    
-                    Board.IsWhiteTurn = !Board.IsWhiteTurn;
-                    return;
-
-                }
-            }
-
-            foreach (var piece in Board.AllChessPieces)
-            {
-                if (piece.IsWhite == Board.IsWhiteTurn)
-                {
-                    if (piece.Bounds.Contains(mousePosition))
+                    if (Board.ShadowGrid[x,y]?.Bounds.Contains(mousePosition) == true)
                     {
-                        _spriteBatch.Begin();
-                        Board.EraseHitboxes(_spriteBatch);
-                        _spriteBatch.End();
-                        Board.CurrentlySelectedPiece = piece;
-                        Board.AllShadowPieces.Clear();
+                        ChessPiece movingpiece = Board.CurrentlySelectedPiece;
+                        Vector2 oldPos = Board.CurrentlySelectedPiece.Position;
 
-                        foreach (var move in Board.CurrentlySelectedPiece.GetPossibleMoves())
-                        {
-
-                            ChessPiece movingPiece = Board.CurrentlySelectedPiece;
-                            Vector2 oldPos = Board.CurrentlySelectedPiece.Position;
-                            ChessPiece? takenPiece = Board.Grid[(int)move.X, (int)move.Y];
-
-                            Board.FutureGrid = (ChessPiece?[,])Board.Grid.Clone();
-                            Board.FutureAllChessPieces = Board.AllChessPieces.ToList();
-
-                            Board.FutureGrid[(int)oldPos.X, (int)oldPos.Y] = null;
+                        Board.Grid[x, y] = null;
                             
-                            Board.FutureGrid[(int)move.X, (int)move.Y] = movingPiece;
+                        Board.CurrentlySelectedPiece.Move(new Vector2(x,y));
+                    
+                        Board.Grid[x,y] = movingpiece;
+                        
+                        Board.Grid[(int)oldPos.X, (int)oldPos.Y] = null; 
+                            
+                        Board.Clear(Board.ShadowGrid);
+                        Board.CurrentlySelectedPiece = null;
+                    
+                        Board.IsWhiteTurn = !Board.IsWhiteTurn;
+                        return;
 
-                            Board.FutureAllChessPieces.RemoveAll(x => x.Position == oldPos);
-                            Board.FutureAllChessPieces.RemoveAll(x => x.Position == move);
-                            Board.FutureAllChessPieces.Add(movingPiece);
-                            
-                            
-                            
-                            bool ownKingUnderCheck = Board.IsWhiteTurn
-                                ? Board.whiteKingUnderCheck(Board.FutureAllChessPieces)
-                                : Board.blackKingUnderCheck(Board.FutureAllChessPieces);
-                            
-                            if (ownKingUnderCheck) continue;
-
-
-                            Board.AllShadowPieces.Add(new ShadowPiece(Board.CurrentlySelectedPiece, move));
-                        }
                     }
                 }
             }
 
+            for (int x = 0; x < 8; x++)
+            {
+                for (int y = 0; y < 8; y++)
+                {
+                    if (Board.Grid[x, y]?.IsWhite == Board.IsWhiteTurn)
+                    {
 
+                        if (Board.Grid[x, y]?.Bounds.Contains(mousePosition) == true)
+                        {
+                            _spriteBatch.Begin();
+                            Board.EraseHitboxes(_spriteBatch);
+                            _spriteBatch.End();
+                            Board.CurrentlySelectedPiece = Board.Grid[x,y];
+
+                            Board.Clear(Board.ShadowGrid);
+
+                            foreach (var move in Board.CurrentlySelectedPiece.GetPossibleMoves(Board.Grid))
+                            {
+
+                                ChessPiece movingPiece = Board.CurrentlySelectedPiece;
+                                Vector2 oldPos = movingPiece.Position;
+
+                                Board.FutureGrid = (ChessPiece?[,])Board.Grid.Clone();
+                                
+                                Board.FutureGrid[(int)oldPos.X, (int)oldPos.Y] = null;
+
+                                Board.FutureGrid[(int)move.X, (int)move.Y] = movingPiece;
+
+                                
+
+                                Board.UpdateAttackStatus(Board.FutureGrid);
+
+                                if (Board.OwnKingUnderCheck(Board.FutureGrid, movingPiece.IsWhite)) continue;
+
+
+                                var sp = new ShadowPiece(movingPiece, move);
+                                Board.ShadowGrid[(int)move.X, (int)move.Y] = sp;
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         
         // UPDATING UNDER ATTACK STATUSES
-
+        Board.UpdateAttackStatus(Board.Grid);
         
         
-        
-        
-
         // TODO: Add your update logic here
         _previousMouseState = currentMouse;
         base.Update(gameTime);
@@ -315,4 +295,3 @@ public class Game1 : Game
     }
 
 }
- 
