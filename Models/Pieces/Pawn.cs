@@ -9,6 +9,7 @@ public class Pawn : ChessPiece
     private bool _isFirstMove = true;
     public Pawn(Vector2 position, bool isWhite, Texture2D texture) : base(position, isWhite, texture)
     {
+        Value = 1;
     }
 
     public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)

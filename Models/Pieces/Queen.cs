@@ -8,7 +8,7 @@ public class Queen : ChessPiece
 {
     public Queen(Vector2 position, bool isWhite, Texture2D texture) : base(position, isWhite, texture)
     {
-        
+        Value = 9;
     }
     
 

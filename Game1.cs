@@ -234,16 +234,18 @@ public class Game1 : Game
                                 ChessPiece movingPiece = Board.CurrentlySelectedPiece;
                                 Vector2 oldPos = movingPiece.Position;
 
+                                // MAKING COPY OF THE GRID TO CHECK IF KING IS UNDER CHECK AFTER MOVE
                                 Board.FutureGrid = (ChessPiece?[,])Board.Grid.Clone();
-                                
-                                Board.FutureGrid[(int)oldPos.X, (int)oldPos.Y] = null;
 
+                                // REMOVING THE PIECE FROM ITS OLD POSITION AND PLACING IT IN THE NEW ONE
+                                Board.FutureGrid[(int)oldPos.X, (int)oldPos.Y] = null;
                                 Board.FutureGrid[(int)move.X, (int)move.Y] = movingPiece;
 
-                                
 
+                                // UPDATING ATTACK STATUS OF THE FUTURE GRID
                                 Board.UpdateAttackStatus(Board.FutureGrid);
 
+                                // IF THE KING IS UNDER CHECK AFTER THIS MOVE, WE DONT ADD THIS MOVE TO THE POSSIBLE MOVES
                                 if (Board.OwnKingUnderCheck(Board.FutureGrid, movingPiece.IsWhite)) continue;
 
 

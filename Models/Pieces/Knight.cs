@@ -8,6 +8,7 @@ public class Knight : ChessPiece
 {
     public Knight(Vector2 position, bool isWhite, Texture2D texture) : base(position, isWhite, texture)
     {
+        Value = 3;
     }
 
     public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)

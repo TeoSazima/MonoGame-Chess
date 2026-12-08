@@ -19,7 +19,8 @@ public abstract class ChessPiece
     public bool IsWhite { get; set; }
     public Texture2D Texture { get; set; }
     public Rectangle Bounds { get; set; }
-    
+    public int Value { get; set; }
+
     private  readonly Vector2 TOPLEFT = new Vector2((1920 - 512) / 2, (1080 - 512) / 2);
 
 

@@ -8,6 +8,7 @@ public class Rook : ChessPiece
 {
     public Rook(Vector2 position, bool isWhite, Texture2D texture) : base(position, isWhite, texture)
     {
+        Value = 5;
     }
 
     public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)
