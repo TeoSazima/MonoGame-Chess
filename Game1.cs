@@ -57,9 +57,6 @@ public class Game1 : Game
  
     protected override void LoadContent()
     {
-
-        
-        
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _boardTexture = Content.Load<Texture2D>("Textures/Boards/Board_256x256");
         Board.texture = _boardTexture;
@@ -172,7 +169,7 @@ public class Game1 : Game
  
     protected override void Update(GameTime gameTime)
     {
-
+        // ESC FOR EXITING THE GAME
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
@@ -189,22 +186,50 @@ public class Game1 : Game
 
                 for (int y = 0; y < 8; y++)
                 {
-                    if (Board.ShadowGrid[x,y]?.Bounds.Contains(mousePosition) == true)
+                    // CLICKING ON ONE OF THE POSSIBLE SHADOW PIECES
+                    if (Board.ShadowGrid[x, y]?.Bounds.Contains(mousePosition) == true)
                     {
-                        ChessPiece movingpiece = Board.CurrentlySelectedPiece;
+                        ChessPiece movingPiece = Board.CurrentlySelectedPiece;
                         Vector2 oldPos = Board.CurrentlySelectedPiece.Position;
+                        movingPiece.HasMoved = true;
 
+                        // CHECKS IF KING WANTS TO CASTLE 
+                        // IF SO, ROCK HAVE TO MOVE TOO
+                        if (movingPiece is King)
+                        {
+                            if ((int)oldPos.X + 2 == x)
+                            {
+                                // CHANGING POSITION OF RIGHT ROOK
+                                Board.Grid[7,y]?.Move(new Vector2(5,y));
+                                Board.Grid[5, y] = Board.Grid[7, y];
+                                Board.Grid[7, y] = null;
+                            }
+
+                            if ((int)oldPos.X - 2 == x)
+                            {
+                                // CHANGING POSITION OF LEFT ROOK
+                                Board.Grid[0,y]?.Move(new Vector2(3,y));
+                                Board.Grid[3, y] = Board.Grid[0, y];
+                                Board.Grid[0, y] = null;
+                            }
+                        }
+
+
+                        // DELETING IN CASE THERE WAS ANY PIECE, FOR TAKING 
                         Board.Grid[x, y] = null;
-                            
-                        Board.CurrentlySelectedPiece.Move(new Vector2(x,y));
-                    
-                        Board.Grid[x,y] = movingpiece;
                         
+                        // MOVING SELECTED PIECE
+                        Board.CurrentlySelectedPiece.Move(new Vector2(x,y)); 
+                        Board.Grid[x,y] = movingPiece;
+                        
+                        // REMOVING THE PIECE FROM ITS OLD POSITION
                         Board.Grid[(int)oldPos.X, (int)oldPos.Y] = null; 
                             
+                        // CLEARING ALL SHADOW PIECE SUGGESTS
                         Board.Clear(Board.ShadowGrid);
                         Board.CurrentlySelectedPiece = null;
                     
+                        // CHANGING PLAYER ON TURN 
                         Board.IsWhiteTurn = !Board.IsWhiteTurn;
                         return;
 
@@ -218,7 +243,8 @@ public class Game1 : Game
                 {
                     if (Board.Grid[x, y]?.IsWhite == Board.IsWhiteTurn)
                     {
-
+                        // CLICKING ON PIECE, WILL SHOW ALL POSSIBLE SHADOW PIECES
+                        // IN CASE, ITS PINNED OR THE KING IS UNDER CHECK IT WONT SHOW ANYTHING
                         if (Board.Grid[x, y]?.Bounds.Contains(mousePosition) == true)
                         {
                             _spriteBatch.Begin();

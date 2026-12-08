@@ -6,11 +6,15 @@ namespace Chess.Models.Pieces;
 
 public class Knight : ChessPiece
 {
+
     public Knight(Vector2 position, bool isWhite, Texture2D texture) : base(position, isWhite, texture)
     {
         Value = 3;
+
     }
 
+    
+    
     public override List<Vector2> GetPossibleMoves(ChessPiece[,] grid)
     {
         var moves  = new List<Vector2>();
@@ -38,6 +42,8 @@ public class Knight : ChessPiece
                 if(grid[(int)Position.X + 2, (int)Position.Y + i] == null || grid[(int)Position.X + 2, (int)Position.Y + i].IsWhite != IsWhite)
                     moves.Add(new Vector2(Position.X + 2, Position.Y + i));
         }
+        
+        
 
         return moves;
     }

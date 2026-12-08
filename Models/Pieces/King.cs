@@ -2,7 +2,9 @@ using Microsoft.Xna.Framework;using System.Collections.Generic;using Microsoft.X
 
 namespace Chess.Models.Pieces;
 
-public class King : ChessPiece{
+public class King : ChessPiece
+{
+
 
     public King( Vector2 position,bool isWhite, Texture2D texture) : base( position, isWhite, texture)
     {
@@ -10,6 +12,8 @@ public class King : ChessPiece{
         Position = position;
         IsWhite = isWhite;
         Texture = texture;
+
+        HasMoved = false;
     }
 
 
@@ -44,6 +48,27 @@ public class King : ChessPiece{
 
             }
 
+        }
+        
+        // CASTLE 
+        if (!HasMoved)
+        {
+            bool leftPathIsClear = grid[(int)Position.X - 1, (int)Position.Y] == null && grid[(int)Position.X - 2,(int)Position.Y] == null;
+            bool leftPathUnderAttack = Board.GetAttackStatus(new Vector2(Position.X - 1,Position.Y), IsWhite) || Board.GetAttackStatus(new Vector2(Position.X - 2,Position.Y), IsWhite);
+            bool leftRookOnStartPos = grid[0, (int)Position.Y]?.HasMoved == false;
+            
+            bool rightPathIsClear = grid[(int)Position.X + 1, (int)Position.Y] == null && grid[(int)Position.X + 2, (int)Position.Y] == null;
+            bool rightPathUnderAttack = Board.GetAttackStatus(new Vector2(Position.X + 1,Position.Y), IsWhite) || Board.GetAttackStatus(new Vector2(Position.X + 2,Position.Y), IsWhite);
+            bool rightRookOnStartPos = grid[7, (int)Position.Y]?.HasMoved == false;
+            // LEFT 
+            if (leftPathIsClear && !leftPathUnderAttack && leftRookOnStartPos)
+            {
+                moves.Add(new Vector2(Position.X - 2, Position.Y));
+            }
+            if (rightPathIsClear && !rightPathUnderAttack && rightRookOnStartPos)
+            {
+                moves.Add(new Vector2(Position.X + 2, Position.Y));
+            }
         }
         
         return moves;

@@ -20,6 +20,7 @@ public abstract class ChessPiece
     public Texture2D Texture { get; set; }
     public Rectangle Bounds { get; set; }
     public int Value { get; set; }
+    public bool HasMoved {get; set; } // FOR KING, CHECKING IF CASTLE IS POSSIBLE
 
     private  readonly Vector2 TOPLEFT = new Vector2((1920 - 512) / 2, (1080 - 512) / 2);
 
@@ -56,8 +57,7 @@ public abstract class ChessPiece
     {
         spriteBatch.Draw(Texture, Bounds, Color.White);
     }
-
-
+    
     public void DrawPiece(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(Texture, new Vector2(TOPLEFT.X + 64 * Position.X, TOPLEFT.Y + 64 * Position.Y), null, Color.White, 0f, Vector2.Zero, 1.0f, SpriteEffects.None, 0f);
