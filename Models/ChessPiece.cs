@@ -21,6 +21,7 @@ public abstract class ChessPiece
     public Rectangle Bounds { get; set; }
     public int Value { get; set; }
     public bool HasMoved {get; set; } // FOR KING, CHECKING IF CASTLE IS POSSIBLE
+    public bool HasMovedTwoAhead { get; set; } // FOR EN PASSANT PAWN TAKING
 
     private  readonly Vector2 TOPLEFT = new Vector2((1920 - 512) / 2, (1080 - 512) / 2);
 

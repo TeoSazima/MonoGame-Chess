@@ -34,7 +34,18 @@ public class Pawn : ChessPiece
                 if(Position.X is >= 0 and < 7) // CHECKS ONLY INSIDE THE BOARD
                     if (grid[(int)Position.X + 1, (int)Position.Y - 1] != null && IsWhite != grid[(int)Position.X + 1, (int)Position.Y - 1]?.IsWhite) 
                         moves.Add(new Vector2((int)Position.X + 1, (int)Position.Y - 1));
-
+                
+                // EN PASSANT MOVE LEFT
+                if(Position.X is > 0 and <= 7)
+                    if(grid[(int)Position.X - 1, (int)Position.Y] is Pawn && grid[(int)Position.X - 1, (int)Position.Y].HasMovedTwoAhead)
+                        moves.Add(new Vector2(Position.X - 1, (int)Position.Y - 1));
+                
+                // EN PASSANT MOVE RIGHT
+                if(Position.X is > 0 and <= 7)
+                    if(grid[(int)Position.X + 1, (int)Position.Y] is Pawn && grid[(int)Position.X + 1, (int)Position.Y].HasMovedTwoAhead)
+                        moves.Add(new Vector2(Position.X + 1, (int)Position.Y - 1));
+                
+                
                 break;
             
             case false:
@@ -53,6 +64,17 @@ public class Pawn : ChessPiece
                 if(Position.X is >= 0 and < 7) // CHECKS ONLY INSIDE THE BOARD
                     if (grid[(int)Position.X + 1, (int)Position.Y + 1] != null && IsWhite != grid[(int)Position.X + 1, (int)Position.Y + 1]?.IsWhite)
                         moves.Add(new Vector2((int)Position.X + 1, (int)Position.Y + 1));
+                
+                // EN PASSANT MOVE LEFT
+                if(Position.X is > 0 and <= 7)
+                    if(grid[(int)Position.X - 1, (int)Position.Y] is Pawn && grid[(int)Position.X - 1, (int)Position.Y].HasMovedTwoAhead)
+                        moves.Add(new Vector2(Position.X - 1, (int)Position.Y + 1));
+                
+                // EN PASSANT MOVE RIGHT
+                if(Position.X is >= 0 and < 7)
+                    if(grid[(int)Position.X + 1, (int)Position.Y] is Pawn && grid[(int)Position.X + 1, (int)Position.Y].HasMovedTwoAhead)
+                        moves.Add(new Vector2(Position.X + 1, (int)Position.Y + 1));
+                
                 break;
         }
         return moves;
@@ -75,7 +97,7 @@ public class Pawn : ChessPiece
                 if(Position.X > 0)
                     moves.Add(new Vector2(Position.X - 1, Position.Y + 1));
                 if(Position.X < 7)
-                moves.Add(new Vector2(Position.X + 1, Position.Y + 1));
+                    moves.Add(new Vector2(Position.X + 1, Position.Y + 1));
                 break;
         }
         
@@ -84,7 +106,9 @@ public class Pawn : ChessPiece
     
     public override void Move(Vector2 newPosition)
     {
-        base.Move(newPosition); 
+        base.Move(newPosition);
+        
+        
         _isFirstMove = false;
     }
 }

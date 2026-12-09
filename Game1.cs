@@ -213,6 +213,56 @@ public class Game1 : Game
                                 Board.Grid[0, y] = null;
                             }
                         }
+                        
+                        
+                        // CHECK IS PAWN HAS MOVED FOR 2 AHEAD
+                        if (movingPiece is Pawn)
+                        {
+                            if ((int)oldPos.Y - 2 == y || (int)oldPos.Y + 2 == y)
+                            {
+                                movingPiece.HasMovedTwoAhead = true;
+                            }
+                        }
+
+                        if (movingPiece is Pawn)
+                        {
+                            switch (Board.Grid[(int)oldPos.X,(int)oldPos.Y]?.IsWhite)
+                            {
+                                case true:
+                                    // EN PASSANT LEFT
+                                    if((int)oldPos.X - 1 == x && (int)oldPos.Y - 1 == y)
+                                        if(Board.Grid[(int)oldPos.X - 1,(int)oldPos.Y] is Pawn)
+                                            if (Board.Grid[(int)oldPos.X - 1, (int)oldPos.Y]?.HasMovedTwoAhead == true)
+                                                Board.Grid[(int)oldPos.X - 1, (int)oldPos.Y] = null;
+                                    
+                                    // EN PASSANT RIGHT
+                                    if((int)oldPos.X + 1 == x && (int)oldPos.Y - 1 == y)
+                                        if(Board.Grid[(int)oldPos.X + 1,(int)oldPos.Y] is Pawn)
+                                            if (Board.Grid[(int)oldPos.X + 1, (int)oldPos.Y]?.HasMovedTwoAhead == true)
+                                                Board.Grid[(int)oldPos.X + 1, (int)oldPos.Y] = null;
+                                    break;
+                                
+                                case false:
+                                    // EN PASSANT LEFT
+                                    if((int)oldPos.X + 1 == x && (int)oldPos.Y + 1 == y)
+                                        if(Board.Grid[(int)oldPos.X + 1,(int)oldPos.Y] is Pawn)
+                                            if (Board.Grid[(int)oldPos.X + 1, (int)oldPos.Y]?.HasMovedTwoAhead == true)
+                                                Board.Grid[(int)oldPos.X + 1, (int)oldPos.Y] = null;
+                                    
+                                    // EN PASSANT RIGHT
+                                    if((int)oldPos.X - 1 == x && (int)oldPos.Y + 1 == y)
+                                        if(Board.Grid[(int)oldPos.X - 1,(int)oldPos.Y] is Pawn)
+                                            if (Board.Grid[(int)oldPos.X - 1, (int)oldPos.Y]?.HasMovedTwoAhead == true)
+                                                Board.Grid[(int)oldPos.X - 1, (int)oldPos.Y] = null;
+                                    break;
+                                
+                                    
+                            }
+
+                            
+                                    
+
+                        }
 
 
                         // DELETING IN CASE THERE WAS ANY PIECE, FOR TAKING 
