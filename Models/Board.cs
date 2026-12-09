@@ -18,12 +18,15 @@ public static class Board{
 
 
 
+
+
     
     public static bool IsWhiteTurn { get; set; }
 
 
     // POS OF [0,0] ON THE BOARD IN PIXELS
     public static readonly Vector2 TopLeft = new Vector2((1920-512)/2 , (1080-512)/2 );
+    public static readonly Vector2 BottomLeft = new Vector2(TopLeft.X, TopLeft.Y + 8 * 64);
     
     public static ChessPiece CurrentlySelectedPiece { get; set; } = null!;
 
@@ -189,6 +192,26 @@ public static class Board{
     }
     #endregion
     
-    
+    public static void DrawBoardPositionIndicators(SpriteBatch spriteBatch, SpriteFont font)
+    {
+        // NUMBERS - VERTICAL 
+        int number = 0;
+        for (int y = 8; y > 0; y--)
+        {
+            number++;
+            spriteBatch.DrawString(font, $"{number}",new Vector2(TopLeft.X - 30, (TopLeft.Y + 16 + (64 * y)) - 64),Color.White);
+        }
+        
+        // LETTERS - HORIZONTAL
+        char[] letters = new[] {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H' };
+        for (int y = 0; y < 8; y++)
+        {
+            number++;
+            spriteBatch.DrawString(font, $"{letters[y]}",new Vector2(BottomLeft.X + 20 + (64 * y), (BottomLeft.Y + 20)),Color.White);
+        }
+
+        
+        
+    }
 
 }

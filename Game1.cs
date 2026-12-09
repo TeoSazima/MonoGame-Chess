@@ -14,6 +14,8 @@ public class Game1 : Game
 
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
+
+    private SpriteFont font;
     
     // INPUT CHECK
     private ButtonState _previousMouseState;
@@ -61,6 +63,8 @@ public class Game1 : Game
         _boardTexture = Content.Load<Texture2D>("Textures/Boards/Board_256x256");
         Board.texture = _boardTexture;
         Board.IsWhiteTurn = true;
+
+        font = Content.Load<SpriteFont>("Fonts/mainfont");
  
         #region WHITE PIECES INITIALIZATION 
 
@@ -360,6 +364,8 @@ public class Game1 : Game
         Board.CurrentlySelectedPiece?.DrawHitbox(_spriteBatch);
         Board.DrawAllShadowPieces(_spriteBatch);
  
+        
+        Board.DrawBoardPositionIndicators(_spriteBatch, font);
         _spriteBatch.End();
  
         base.Draw(gameTime);
