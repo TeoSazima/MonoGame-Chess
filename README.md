@@ -90,3 +90,9 @@ MonoGame-Chess/
 - [ ] Checkmate and stalemate detection
 - [ ] Special chess rules (Castling, *En Passant*, Pawn Promotion)
 - [ ] UI overlay (turn indicator, captured pieces, and game-over screen)
+
+---
+
+## 🎨 Credits & Assets
+
+- **Chess Pieces & Board Sprites:** [Pixel Art Chess Asset Pack](https://pulsarcp.itch.io/chess) by **PulsarCP** — licensed under **CC0 (Public Domain)**.
