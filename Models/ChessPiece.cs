@@ -11,7 +11,7 @@ public enum PieceType
     Bishop,
     Pawn
 }
-
+#nullable enable
 public abstract class ChessPiece
 {
     public PieceType Type { get; set; }
@@ -63,6 +63,4 @@ public abstract class ChessPiece
     {
         spriteBatch.Draw(Texture, new Vector2(TOPLEFT.X + 64 * Position.X, TOPLEFT.Y + 64 * Position.Y), null, Color.White, 0f, Vector2.Zero, 1.0f, SpriteEffects.None, 0f);
     }
-
-
 }

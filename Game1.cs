@@ -20,21 +20,21 @@ public class Game1 : Game
     // INPUT CHECK
     private ButtonState _previousMouseState;
     
-    private Texture2D _boardTexture;
+    private Texture2D boardTexture;
     
-    private Texture2D _whiteKingTexture;
-    private Texture2D _whiteQueenTexture;
-    private Texture2D _whiteRookTexture;
-    private Texture2D _whiteBishopTexture;
-    private Texture2D _whiteKnightTexture;
-    private Texture2D _whitePawnTexture;
+    private Texture2D whiteKingTexture;
+    private Texture2D whiteQueenTexture;
+    private Texture2D whiteRookTexture;
+    private Texture2D whiteBishopTexture;
+    private Texture2D whiteKnightTexture;
+    private Texture2D whitePawnTexture;
     
-    private Texture2D _blackQueenTexture;
-    private Texture2D _blackKingTexture;
-    private Texture2D _blackRookTexture;
-    private Texture2D _blackBishopTexture;
-    private Texture2D _blackKnightTexture;
-    private Texture2D _blackPawnTexture;
+    private Texture2D blackQueenTexture;
+    private Texture2D blackKingTexture;
+    private Texture2D blackRookTexture;
+    private Texture2D blackBishopTexture;
+    private Texture2D blackKnightTexture;
+    private Texture2D blackPawnTexture;
  
     public Game1()
     {
@@ -43,7 +43,7 @@ public class Game1 : Game
         IsMouseVisible = true;
         _graphics.PreferredBackBufferWidth = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width;
         _graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height;
-        //_graphics.IsFullScreen = true;
+        _graphics.IsFullScreen = true;
         _graphics.ApplyChanges();
     }
  
@@ -60,110 +60,109 @@ public class Game1 : Game
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-        _boardTexture = Content.Load<Texture2D>("Textures/Boards/Board_256x256");
-        Board.texture = _boardTexture;
+        boardTexture = Content.Load<Texture2D>("Textures/Boards/Board_256x256");
+        Board.texture = boardTexture;
         Board.IsWhiteTurn = true;
 
         font = Content.Load<SpriteFont>("Fonts/mainfont");
  
-        #region WHITE PIECES INITIALIZATION 
+        #region WHITE PIECES INIT
 
         // TEXTURES INIT
-        _whiteKingTexture = Content.Load<Texture2D>("Textures/Figures/White/king");
-        _whiteQueenTexture = Content.Load<Texture2D>("Textures/Figures/White/queen");
-        _whiteRookTexture = Content.Load<Texture2D>("Textures/Figures/White/rook");
-        _whiteBishopTexture = Content.Load<Texture2D>("Textures/Figures/White/bishop");
-        _whiteKnightTexture = Content.Load<Texture2D>("Textures/Figures/White/knight");
-        _whitePawnTexture = Content.Load<Texture2D>("Textures/Figures/White/pawn");
+        whiteKingTexture = Content.Load<Texture2D>("Textures/Figures/White/king");
+        whiteQueenTexture = Content.Load<Texture2D>("Textures/Figures/White/queen");
+        whiteRookTexture = Content.Load<Texture2D>("Textures/Figures/White/rook");
+        whiteBishopTexture = Content.Load<Texture2D>("Textures/Figures/White/bishop");
+        whiteKnightTexture = Content.Load<Texture2D>("Textures/Figures/White/knight");
+        whitePawnTexture = Content.Load<Texture2D>("Textures/Figures/White/pawn");
 
-        King WKing = new King(new Vector2(4, 7), true, _whiteKingTexture);
-        Board.Grid[4, 7] = WKing;
+        King wKing = new King(new Vector2(4, 7), true, whiteKingTexture);
+        Board.Grid[4, 7] = wKing;
 
-        Queen WQueen = new Queen(new Vector2(3, 7), true, _whiteQueenTexture);
-        Board.Grid[3, 7] = WQueen;
+        Queen wQueen = new Queen(new Vector2(3, 7), true, whiteQueenTexture);
+        Board.Grid[3, 7] = wQueen;
 
         // ROOKS
 
-        Rook WRookLeft = new Rook(new Vector2(0, 7), true, _whiteRookTexture);
-        Board.Grid[0, 7] = WRookLeft;
+        Rook wRookLeft = new Rook(new Vector2(0, 7), true, whiteRookTexture);
+        Board.Grid[0, 7] = wRookLeft;
 
-        Rook WRookRight = new Rook(new Vector2(7, 7), true, _whiteRookTexture);
-        Board.Grid[7, 7] = WRookRight;
+        Rook wRookRight = new Rook(new Vector2(7, 7), true, whiteRookTexture);
+        Board.Grid[7, 7] = wRookRight;
 
         // KNIGHTS
 
-        Knight WKnightLeft = new Knight(new Vector2(1, 7), true, _whiteKnightTexture);
-        Board.Grid[1, 7] = WKnightLeft;
+        Knight wKnightLeft = new Knight(new Vector2(1, 7), true, whiteKnightTexture);
+        Board.Grid[1, 7] = wKnightLeft;
 
-        Knight WKnightRight = new Knight(new Vector2(6, 7), true, _whiteKnightTexture);
-        Board.Grid[6, 7] = WKnightRight;
+        Knight wKnightRight = new Knight(new Vector2(6, 7), true, whiteKnightTexture);
+        Board.Grid[6, 7] = wKnightRight;
 
         // BISHOPS
 
-        Bishop WBishopLeft = new Bishop(new Vector2(2, 7), true, _whiteBishopTexture);
-        Board.Grid[2, 7] = WBishopLeft;
+        Bishop wBishopLeft = new Bishop(new Vector2(2, 7), true, whiteBishopTexture);
+        Board.Grid[2, 7] = wBishopLeft;
 
-        Bishop WBishopRight = new Bishop(new Vector2(5, 7), true, _whiteBishopTexture);
-        Board.Grid[5, 7] = WBishopRight;
+        Bishop wBishopRight = new Bishop(new Vector2(5, 7), true, whiteBishopTexture);
+        Board.Grid[5, 7] = wBishopRight;
 
         // PAWNS
         for (int i = 0; i < 8; i++)
         {
-            Pawn WPawn = new Pawn(new Vector2(i, 6), true, _whitePawnTexture);
-            Board.Grid[i, 6] = WPawn;
+            Pawn wPawn = new Pawn(new Vector2(i, 6), true, whitePawnTexture);
+            Board.Grid[i, 6] = wPawn;
         }
 
         
 
         #endregion
- 
         #region BLACK PIECES INIT
  
         // BLACK PIECES
 
-        _blackKingTexture = Content.Load<Texture2D>("Textures/Figures/Black/king");
-        _blackQueenTexture = Content.Load<Texture2D>("Textures/Figures/Black/queen");
-        _blackRookTexture = Content.Load<Texture2D>("Textures/Figures/Black/rook");
-        _blackBishopTexture = Content.Load<Texture2D>("Textures/Figures/Black/bishop");
-        _blackKnightTexture = Content.Load<Texture2D>("Textures/Figures/Black/knight");
-        _blackPawnTexture = Content.Load<Texture2D>("Textures/Figures/Black/pawn");
+        blackKingTexture = Content.Load<Texture2D>("Textures/Figures/Black/king");
+        blackQueenTexture = Content.Load<Texture2D>("Textures/Figures/Black/queen");
+        blackRookTexture = Content.Load<Texture2D>("Textures/Figures/Black/rook");
+        blackBishopTexture = Content.Load<Texture2D>("Textures/Figures/Black/bishop");
+        blackKnightTexture = Content.Load<Texture2D>("Textures/Figures/Black/knight");
+        blackPawnTexture = Content.Load<Texture2D>("Textures/Figures/Black/pawn");
  
-        King BKing = new King(new Vector2(4, 0), false, _blackKingTexture);
-        Board.Grid[4, 0] = BKing;
+        King bKing = new King(new Vector2(4, 0), false, blackKingTexture);
+        Board.Grid[4, 0] = bKing;
  
-        Queen BQueen = new Queen(new Vector2(3, 0), false, _blackQueenTexture);
-        Board.Grid[3, 0] = BQueen;
+        Queen bQueen = new Queen(new Vector2(3, 0), false, blackQueenTexture);
+        Board.Grid[3, 0] = bQueen;
  
         // ROOKS
 
-        Rook BRookLeft = new Rook(new Vector2(0, 0), false, _blackRookTexture);
-        Board.Grid[0, 0] = BRookLeft;
+        Rook bRookLeft = new Rook(new Vector2(0, 0), false, blackRookTexture);
+        Board.Grid[0, 0] = bRookLeft;
  
-        Rook BRookRight = new Rook(new Vector2(7, 0), false, _blackRookTexture);
-        Board.Grid[7, 0] = BRookRight;
+        Rook bRookRight = new Rook(new Vector2(7, 0), false, blackRookTexture);
+        Board.Grid[7, 0] = bRookRight;
  
         // KNIGHTS
 
-        Knight BKnightLeft = new Knight(new Vector2(1, 0), false, _blackKnightTexture);
-        Board.Grid[1, 0] = BKnightLeft;
+        Knight bKnightLeft = new Knight(new Vector2(1, 0), false, blackKnightTexture);
+        Board.Grid[1, 0] = bKnightLeft;
  
-        Knight BKnightRight = new Knight(new Vector2(6, 0), false, _blackKnightTexture);
-        Board.Grid[6, 0] = BKnightRight;
+        Knight bKnightRight = new Knight(new Vector2(6, 0), false, blackKnightTexture);
+        Board.Grid[6, 0] = bKnightRight;
  
         // BISHOPS
 
-        Bishop BBishopLeft = new Bishop(new Vector2(2, 0), false, _blackBishopTexture);
-        Board.Grid[2, 0] = BBishopLeft;
+        Bishop bBishopLeft = new Bishop(new Vector2(2, 0), false, blackBishopTexture);
+        Board.Grid[2, 0] = bBishopLeft;
  
-        Bishop BBishopRight = new Bishop(new Vector2(5, 0), false, _blackBishopTexture);
-        Board.Grid[5, 0] = BBishopRight;
+        Bishop bBishopRight = new Bishop(new Vector2(5, 0), false, blackBishopTexture);
+        Board.Grid[5, 0] = bBishopRight;
  
         // PAWNS
         
         for (int i = 0; i < 8; i++)
         {
-            Pawn BPawn = new Pawn(new Vector2(i, 1), false, _blackPawnTexture);
-            Board.Grid[i, 1] = BPawn;
+            Pawn bPawn = new Pawn(new Vector2(i, 1), false, blackPawnTexture);
+            Board.Grid[i, 1] = bPawn;
         }
  
         #endregion
@@ -181,13 +180,10 @@ public class Game1 : Game
         
         if (currentMouse == ButtonState.Pressed && _previousMouseState == ButtonState.Released )
         {
-
             Vector2 mousePosition = Mouse.GetState().Position.ToVector2();
-
 
             for (int x = 0; x < 8; x++)
             {
-
                 for (int y = 0; y < 8; y++)
                 {
                     // CLICKING ON ONE OF THE POSSIBLE SHADOW PIECES
@@ -228,6 +224,7 @@ public class Game1 : Game
                             }
                         }
 
+                        // CHECKING IF PAWN WANTS TO PERFORM EN PASSANT
                         if (movingPiece is Pawn)
                         {
                             switch (Board.Grid[(int)oldPos.X,(int)oldPos.Y]?.IsWhite)
@@ -259,13 +256,7 @@ public class Game1 : Game
                                             if (Board.Grid[(int)oldPos.X - 1, (int)oldPos.Y]?.HasMovedTwoAhead == true)
                                                 Board.Grid[(int)oldPos.X - 1, (int)oldPos.Y] = null;
                                     break;
-                                
-                                    
                             }
-
-                            
-                                    
-
                         }
 
 
@@ -285,8 +276,60 @@ public class Game1 : Game
                     
                         // CHANGING PLAYER ON TURN 
                         Board.IsWhiteTurn = !Board.IsWhiteTurn;
-                        return;
 
+                        // CHECKMATE & STALEMATE CHECKING
+                        List<Vector2> legalMoves = new();
+                        for (int i = 0; i < 8; i++)
+                        {
+                            for (int j = 0; j < 8; j++)
+                            {
+                                if(Board.Grid[i,j] == null) continue;
+                                foreach (var move in Board.Grid[i,j].GetPossibleMoves(Board.Grid))
+                                {
+                                    ChessPiece piece = Board.Grid[i,j];
+                                    Vector2 mpOldPos = piece.Position;
+                                    
+                                    // CHECKING ONLY PIECE OF SAME COLOR THAT IS ON PLAY
+                                    if (piece.IsWhite != Board.IsWhiteTurn) continue;
+                                    
+                                    // MAKING COPY OF THE GRID TO CHECK IF KING IS UNDER CHECK AFTER MOVE
+                                    Board.FutureGrid = (ChessPiece?[,])Board.Grid.Clone();
+
+                                    // REMOVING THE PIECE FROM ITS OLD POSITION AND PLACING IT IN THE NEW ONE
+                                    Board.FutureGrid[(int)mpOldPos.X, (int)mpOldPos.Y] = null;
+                                    Board.FutureGrid[(int)move.X, (int)move.Y] = piece;
+                                
+                                    // UPDATING ATTACK STATUS OF THE FUTURE GRID
+                                    Board.UpdateAttackStatus(Board.FutureGrid);
+
+                                    // IF THE KING IS UNDER CHECK AFTER THIS MOVE, WE DONT ADD THIS MOVE TO THE POSSIBLE MOVES
+                                    if (Board.OwnKingUnderCheck(Board.FutureGrid, piece.IsWhite)) continue;
+
+
+                                    legalMoves.Add(move);
+                                }
+                            }
+                        }
+                        
+                        // UPDATING UNDER ATTACK STATUSES
+                        Board.UpdateAttackStatus(Board.Grid);
+
+                        if (legalMoves.Count == 0)
+                        {
+                            // IF THERE ISNT ANY LEGAL MOVE AND KING IS UNDER CHECK ITS CHECKMATE
+                            if (Board.OwnKingUnderCheck(Board.Grid, Board.IsWhiteTurn))
+                            {
+
+                                Board.gameOver = true;
+                            }
+                            // IF KING ISNT UDNER CHECK ITS STALEMATE
+                            else
+                            {
+                                // STALEMATE
+                                Board.staleMate = true;
+                                Board.gameOver = true;
+                            }
+                        }
                     }
                 }
             }
@@ -320,8 +363,7 @@ public class Game1 : Game
                                 // REMOVING THE PIECE FROM ITS OLD POSITION AND PLACING IT IN THE NEW ONE
                                 Board.FutureGrid[(int)oldPos.X, (int)oldPos.Y] = null;
                                 Board.FutureGrid[(int)move.X, (int)move.Y] = movingPiece;
-
-
+                                
                                 // UPDATING ATTACK STATUS OF THE FUTURE GRID
                                 Board.UpdateAttackStatus(Board.FutureGrid);
 
@@ -347,29 +389,54 @@ public class Game1 : Game
         _previousMouseState = currentMouse;
         base.Update(gameTime);
     }
- 
+
     protected override void Draw(GameTime gameTime)
     {
 
         // TODO: Add your drawing code here
 
-        GraphicsDevice.Clear(Color.Black);
-        _spriteBatch.Begin();
- 
-        // DRAW BOARD AND ALL PIECES
-        Board.DrawBoard(_spriteBatch, _graphics);
-        Board.DrawAllPieces(_spriteBatch);
-        
-        // DRAW SELECTED PIECE AND ITS POSSIBLE MOVES
-        Board.CurrentlySelectedPiece?.DrawHitbox(_spriteBatch);
-        Board.DrawAllShadowPieces(_spriteBatch);
- 
-        
-        Board.DrawBoardPositionIndicators(_spriteBatch, font);
-        _spriteBatch.End();
- 
-        base.Draw(gameTime);
+        if (!Board.gameOver)
+        {
+            GraphicsDevice.Clear(Color.Black);
+            _spriteBatch.Begin();
+
+            // DRAW BOARD AND ALL PIECES
+            Board.DrawBoard(_spriteBatch, _graphics);
+            Board.DrawAllPieces(_spriteBatch);
+
+            // DRAW SELECTED PIECE AND ITS POSSIBLE MOVES
+            Board.CurrentlySelectedPiece?.DrawHitbox(_spriteBatch);
+            Board.DrawAllShadowPieces(_spriteBatch);
+
+            // DRAWING LETTERS AND NUMBERS AROUND BOARD
+            Board.DrawBoardPositionIndicators(_spriteBatch, font);
+            _spriteBatch.End();
+
+            base.Draw(gameTime);
+        }
+        else
+        {
+            _spriteBatch.Begin();
+         
+            // DRAW BOARD AND ALL PIECES
+            Board.DrawBoard(_spriteBatch, _graphics);
+            Board.DrawAllPieces(_spriteBatch);
+
+            // DRAW SELECTED PIECE AND ITS POSSIBLE MOVES
+            Board.CurrentlySelectedPiece?.DrawHitbox(_spriteBatch);
+            Board.DrawAllShadowPieces(_spriteBatch);
+
+            // DRAWING LETTERS AND NUMBERS AROUND BOARD
+            Board.DrawBoardPositionIndicators(_spriteBatch, font);
+            
+            if(Board.staleMate)
+                Board.DrawGameOver(_spriteBatch, font, null);
+            else
+                Board.DrawGameOver(_spriteBatch, font, !Board.IsWhiteTurn);
+
+            _spriteBatch.End();
+        }
 
     }
-
 }
+

@@ -22,13 +22,16 @@ public static class Board{
 
     
     public static bool IsWhiteTurn { get; set; }
+    public static bool gameOver { get; set; } = false;
+    public static bool staleMate { get; set; } = false;
 
 
     // POS OF [0,0] ON THE BOARD IN PIXELS
     public static readonly Vector2 TopLeft = new Vector2((1920-512)/2 , (1080-512)/2 );
     public static readonly Vector2 BottomLeft = new Vector2(TopLeft.X, TopLeft.Y + 8 * 64);
     
-    public static ChessPiece CurrentlySelectedPiece { get; set; } = null!;
+
+    public static ChessPiece? CurrentlySelectedPiece { get; set; } = null!;
 
 
     public static List<Vector2> PossibleMoves { get; set; } = new();
@@ -209,9 +212,27 @@ public static class Board{
             number++;
             spriteBatch.DrawString(font, $"{letters[y]}",new Vector2(BottomLeft.X + 20 + (64 * y), (BottomLeft.Y + 20)),Color.White);
         }
-
-        
-        
     }
 
+    public static void DrawGameOver(SpriteBatch spriteBatch, SpriteFont font, bool? isWhite)
+    {
+        
+        Vector2 screenCenter = new Vector2(TopLeft.X + 160, TopLeft.Y - 120 );
+        spriteBatch.DrawString(font,"GAME OVER", screenCenter, Color.Crimson);
+
+        switch (isWhite)
+        {
+            case true:
+                spriteBatch.DrawString(font,"WHITE WON",new Vector2(screenCenter.X, screenCenter.Y + 30), Color.White);
+                break;
+            case false:
+                spriteBatch.DrawString(font,"BLACK WON",new Vector2(screenCenter.X, screenCenter.Y + 30), Color.White);
+                break;
+            default:
+                spriteBatch.DrawString(font,"DRAW",new Vector2(screenCenter.X, screenCenter.Y + 30), Color.White);
+                break;
+            
+            
+        }
+    }
 }
