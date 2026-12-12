@@ -88,7 +88,7 @@ MonoGame-Chess/
 - [x] Visual move previews and turn switching
 - [x] Check detection and legal move filtering via board simulation
 - [x] Checkmate and stalemate detection
-- [ ] Special chess rules (Castling, *En Passant*, Pawn Promotion)
+- [x] Special chess rules (Castling, *En Passant*, Pawn Promotion)
 - [ ] UI overlay (turn indicator, captured pieces, and game-over screen)
 
 ---
@@ -96,3 +96,4 @@ MonoGame-Chess/
 ## 🎨 Credits & Assets
 
 - **Chess Pieces & Board Sprites:** [Pixel Art Chess Asset Pack](https://pulsarcp.itch.io/chess) by **PulsarCP** — licensed under **CC0 (Public Domain)**.
+- **UI Elements:** [Pixel UI Set Vol.1](https://dotdepot.itch.io/pixel-ui-set-vol1) by **dotdepot** — licensed for commercial and non-commercial use (no redistribution).
