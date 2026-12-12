@@ -16,7 +16,7 @@ public class Bishop : ChessPiece
         List<Vector2> moves = new();
         
         // DIAGONAL  UP-LEFT
-        for (int i = 1; i < 7; i++)
+        for (int i = 1; i <= 7; i++)
         {
             if (Position.X - i >= 0 && Position.Y - i >= 0)
             {
@@ -32,7 +32,7 @@ public class Bishop : ChessPiece
         }
         
         // DIAGONAL UP-RIGHT
-        for (int i = 1; i < 7; i++)
+        for (int i = 1; i <= 7; i++)
         {
             if (Position.X + i <= 7 && Position.Y - i >= 0)
             {
@@ -48,7 +48,7 @@ public class Bishop : ChessPiece
         }
         
         // DIAGONAL DOWN-LEFT
-        for (int i = 1; i < 7; i++)
+        for (int i = 1; i <= 7; i++)
         {
             if (Position.X - i >= 0 && Position.Y + i <= 7)
             {
@@ -67,7 +67,7 @@ public class Bishop : ChessPiece
         
         
         // DIAGONAL DOWN-RIGHT
-        for (int i = 1; i < 7; i++)
+        for (int i = 1; i <= 7; i++)
         {
             if (Position.X + i <= 7 && Position.Y + i <= 7)
             {

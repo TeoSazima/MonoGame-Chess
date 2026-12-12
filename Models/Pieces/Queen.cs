@@ -18,7 +18,7 @@ public class Queen : ChessPiece
         #region Horizontal movement
         // HORIZONTAL MOVEMENT
             // LEFT
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.X - i >= 0)
                 {
@@ -55,7 +55,7 @@ public class Queen : ChessPiece
         // VERTICAL MOVEMENT
         
             // UP
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.Y - i >= 0)
                 {
@@ -72,7 +72,7 @@ public class Queen : ChessPiece
             
             // DOWN
             
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.Y + i <= 7)
                 {
@@ -91,7 +91,7 @@ public class Queen : ChessPiece
             #region Diagonal Movement
 
             // DIAGONAL  UP-LEFT
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.X - i >= 0 && Position.Y - i >= 0)
                 {
@@ -107,7 +107,7 @@ public class Queen : ChessPiece
             }   
         
             // DIAGONAL UP-RIGHT
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.X + i <= 7 && Position.Y - i >= 0)
                 {
@@ -123,7 +123,7 @@ public class Queen : ChessPiece
             }
         
             // DIAGONAL DOWN-LEFT
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.X - i >= 0 && Position.Y + i <= 7)
                 {
@@ -142,7 +142,7 @@ public class Queen : ChessPiece
         
         
             // DIAGONAL DOWN-RIGHT
-            for (int i = 1; i < 7; i++) 
+            for (int i = 1; i <= 7; i++) 
             {
                 if (Position.X + i <= 7 && Position.Y + i <= 7)
                 {

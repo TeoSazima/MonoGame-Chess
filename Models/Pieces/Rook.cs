@@ -17,7 +17,7 @@ public class Rook : ChessPiece
         
         // HORIZONTAL MOVEMENT
             // LEFT
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.X - i >= 0)
                 {
@@ -54,7 +54,7 @@ public class Rook : ChessPiece
         // VERTICAL MOVEMENT
         
             // UP
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.Y - i >= 0)
                 {
@@ -71,7 +71,7 @@ public class Rook : ChessPiece
             
             // DOWN
             
-            for (int i = 1; i < 7; i++)
+            for (int i = 1; i <= 7; i++)
             {
                 if (Position.Y + i <= 7)
                 {
