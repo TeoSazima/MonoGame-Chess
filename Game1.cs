@@ -20,6 +20,9 @@ public class Game1 : Game
     // INPUT CHECK
     private ButtonState _previousMouseState;
     
+    // HELPING VARIABLE IN PROMOTING
+    private Vector2 posOfFuturePawnPromotion;
+    
     private Texture2D boardTexture;
     
     private Texture2D whiteKingTexture;
@@ -43,7 +46,7 @@ public class Game1 : Game
         IsMouseVisible = true;
         _graphics.PreferredBackBufferWidth = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width;
         _graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height;
-        _graphics.IsFullScreen = true;
+        //_graphics.IsFullScreen = true;
         _graphics.ApplyChanges();
     }
  
@@ -63,6 +66,9 @@ public class Game1 : Game
         boardTexture = Content.Load<Texture2D>("Textures/Boards/Board_256x256");
         Board.texture = boardTexture;
         Board.IsWhiteTurn = true;
+
+        Board.whiteFrame = Content.Load<Texture2D>("Textures/Frames/white/frame");
+        Board.blackFrame = Content.Load<Texture2D>("Textures/Frames/black/frame");
 
         font = Content.Load<SpriteFont>("Fonts/mainfont");
  
@@ -166,7 +172,21 @@ public class Game1 : Game
         }
  
         #endregion
+
+        // PAWN PROMOTION MENU BUTTONS INIT
+        Board.whitePawnPromotionMenu[0] = new Button(true, whiteQueenTexture);
+        Board.whitePawnPromotionMenu[1] = new Button(true, whiteRookTexture);
+        Board.whitePawnPromotionMenu[2] = new Button(true, whiteBishopTexture);
+        Board.whitePawnPromotionMenu[3] = new Button(true, whiteKnightTexture);
         
+        Board.blackPawnPromotionMenu[0] = new Button(false, blackQueenTexture);
+        Board.blackPawnPromotionMenu[1] = new Button(false, blackRookTexture);
+        Board.blackPawnPromotionMenu[2] = new Button(false, blackBishopTexture);
+        Board.blackPawnPromotionMenu[3] = new Button(false, blackKnightTexture);
+        
+        
+
+
         // TODO: use this.Content to load your game content here
     }
  
@@ -182,6 +202,75 @@ public class Game1 : Game
         {
             Vector2 mousePosition = Mouse.GetState().Position.ToVector2();
 
+            for(int i = 0; i < 4; i++)
+            {
+                if(Board.CurrentlySelectedPiece != null)
+                    if (Board.whitePawnPromotionMenu[i].Bounds.Contains(mousePosition) || Board.blackPawnPromotionMenu[i].Bounds.Contains(mousePosition) && Board.CurrentlyChoosingPawnPromotion)
+                    {
+                        Board.CurrentlyChoosingPawnPromotion = false;
+
+                        // POSITING OF PAWN WHICH IS CURRENTLY PROMOTING
+                        Vector2 pawnPos = Board.CurrentlySelectedPiece.Position;
+                        
+                        
+                        // ACTUAL POSITION OF PAWN PROMOTING
+                        Vector2 pos = posOfFuturePawnPromotion;
+                        if (Board.CurrentlySelectedPiece.IsWhite)
+                        {
+                            switch(i)
+                            {
+                                case 0:
+                                    Board.Grid[(int)pos.X,(int)pos.Y] = new Queen(new Vector2(pos.X, pos.Y), true, whiteQueenTexture);
+                                    break; 
+                                case 1: 
+                                    Board.Grid[(int)pos.X, (int)pos.Y] = new Rook(new Vector2(pos.X, pos.Y), true, whiteRookTexture);
+                                    break;
+                                case 2:
+                                    Board.Grid[(int)pos.X,(int)pos.Y] = new Bishop(new Vector2(pos.X, pos.Y), true, whiteBishopTexture);
+                                    break;
+                                case 3: 
+                                    Board.Grid[(int)pos.X,(int)pos.Y] = new Knight(new Vector2(pos.X, pos.Y), true, whiteKnightTexture);
+                                break;
+                            }
+                        }
+                        else
+                        { 
+                            switch(i)
+                            {
+                                case 0:
+                                    Board.Grid[(int)pos.X,(int)pos.Y] =  new Queen(new Vector2(pos.X, pos.Y), false, blackQueenTexture);
+                                    break; 
+                                case 1:
+                                    Board.Grid[(int)pos.X, (int)pos.Y] = new Rook(new Vector2(pos.X, pos.Y), false, blackRookTexture);
+                                    break;
+                                case 2:
+                                    Board.Grid[(int)pos.X,(int)pos.Y] =  new Bishop(new Vector2(pos.X, pos.Y), false, blackBishopTexture);
+                                    break;
+                                case 3: 
+                                    Board.Grid[(int)pos.X,(int)pos.Y] =  new Knight(new Vector2(pos.X, pos.Y), false, blackKnightTexture);
+                                    break;
+                            }
+                        }
+
+                        // REMOVING CURRENTLY SELECTED PIECE
+                        Board.CurrentlySelectedPiece = null;
+                        // CLOSING THE MENU
+                        Board.CurrentlyChoosingPawnPromotion = false;
+                        
+                        // LETTING OTHER PLAYER TO PLAY
+                        Board.IsWhiteTurn = !Board.IsWhiteTurn;
+                        
+                        // DELETING THE PAWN 
+                        Board.Grid[(int)pawnPos.X,(int)pawnPos.Y] = null;
+                        
+                        // CLEARING SHADOW BOARD
+                        Board.Clear(Board.ShadowGrid);
+                        
+                        
+
+                    }
+            }
+            
             for (int x = 0; x < 8; x++)
             {
                 for (int y = 0; y < 8; y++)
@@ -192,7 +281,15 @@ public class Game1 : Game
                         ChessPiece movingPiece = Board.CurrentlySelectedPiece;
                         Vector2 oldPos = Board.CurrentlySelectedPiece.Position;
                         movingPiece.HasMoved = true;
-
+                        
+                        
+                        // CHECKS IF PAWN IS ABOUT TO PROMOTE & OR STILL PROMOTING
+                        if ((movingPiece is Pawn && movingPiece.IsWhite && y == 0) || (movingPiece is Pawn && movingPiece.IsWhite == false && y == 7) || Board.CurrentlyChoosingPawnPromotion)
+                        {
+                            Board.CurrentlyChoosingPawnPromotion = true;
+                            posOfFuturePawnPromotion = new Vector2(x, y);
+                            continue;
+                        }
                         // CHECKS IF KING WANTS TO CASTLE 
                         // IF SO, ROCK HAVE TO MOVE TOO
                         if (movingPiece is King)
@@ -261,11 +358,16 @@ public class Game1 : Game
 
 
                         // DELETING IN CASE THERE WAS ANY PIECE, FOR TAKING 
+                        if (Board.Grid[x, y] != null) Board.movesWithoutTakingAnyPieceOrMakingCheck = 0;
                         Board.Grid[x, y] = null;
                         
                         // MOVING SELECTED PIECE
                         Board.CurrentlySelectedPiece.Move(new Vector2(x,y)); 
                         Board.Grid[x,y] = movingPiece;
+                        Board.movesWithoutTakingAnyPieceOrMakingCheck++;
+
+                        if (Board.OwnKingUnderCheck(Board.Grid, true) || Board.OwnKingUnderCheck(Board.Grid, false))
+                            Board.movesWithoutTakingAnyPieceOrMakingCheck = 0;
                         
                         // REMOVING THE PIECE FROM ITS OLD POSITION
                         Board.Grid[(int)oldPos.X, (int)oldPos.Y] = null; 
@@ -330,6 +432,13 @@ public class Game1 : Game
                                 Board.gameOver = true;
                             }
                         }
+
+                        // STALEMATE (50 50 RULE)
+                        if (Board.movesWithoutTakingAnyPieceOrMakingCheck == 100)
+                        {
+                            Board.staleMate = true;
+                            Board.gameOver = true;
+                        }
                     }
                 }
             }
@@ -338,10 +447,10 @@ public class Game1 : Game
             {
                 for (int y = 0; y < 8; y++)
                 {
-                    if (Board.Grid[x, y]?.IsWhite == Board.IsWhiteTurn)
+                    if (Board.Grid[x, y]?.IsWhite == Board.IsWhiteTurn && !Board.CurrentlyChoosingPawnPromotion)
                     {
                         // CLICKING ON PIECE, WILL SHOW ALL POSSIBLE SHADOW PIECES
-                        // IN CASE, ITS PINNED OR THE KING IS UNDER CHECK IT WONT SHOW ANYTHING
+                        // IN CASE, ITS PINNED OR THE KING IS UNDER CHECK IT WILL NOTo SHOW ANYTHING
                         if (Board.Grid[x, y]?.Bounds.Contains(mousePosition) == true)
                         {
                             _spriteBatch.Begin();
@@ -400,6 +509,9 @@ public class Game1 : Game
             GraphicsDevice.Clear(Color.Black);
             _spriteBatch.Begin();
 
+            // DRAW INFORMATION ABOUT PLAYER WHO IS ON TURN 
+            Board.DrawWhoIsOnTurn(_spriteBatch, font, Board.IsWhiteTurn);
+            
             // DRAW BOARD AND ALL PIECES
             Board.DrawBoard(_spriteBatch, _graphics);
             Board.DrawAllPieces(_spriteBatch);
@@ -407,6 +519,10 @@ public class Game1 : Game
             // DRAW SELECTED PIECE AND ITS POSSIBLE MOVES
             Board.CurrentlySelectedPiece?.DrawHitbox(_spriteBatch);
             Board.DrawAllShadowPieces(_spriteBatch);
+
+            // IF ANY PLAYER IS CHOSING A PAWN PROMOTION THE MENU WILL BE DRAWED
+            if(Board.CurrentlyChoosingPawnPromotion)
+                Board.DrawPawnPromotionChoseMenu(_spriteBatch, Vector2.Zero, Board.CurrentlySelectedPiece?.IsWhite);
 
             // DRAWING LETTERS AND NUMBERS AROUND BOARD
             Board.DrawBoardPositionIndicators(_spriteBatch, font);
@@ -416,6 +532,7 @@ public class Game1 : Game
         }
         else
         {
+            GraphicsDevice.Clear(Color.Black);
             _spriteBatch.Begin();
          
             // DRAW BOARD AND ALL PIECES

@@ -8,7 +8,6 @@ public class ShadowPiece
     // POS OF [0,0] ON THE BOARD IN PIXELS
     public readonly Vector2 TOPLEFT = new Vector2((1920-512)/2 , (1080-512)/2 );
     
-    public PieceType Type { get; set; }
     public Vector2 Position { get; set; }
     public bool IsWhite { get; set; }
     public Texture2D Texture { get; set; }
@@ -16,7 +15,6 @@ public class ShadowPiece
 
     public ShadowPiece(ChessPiece chessPiece, Vector2 position)
     {
-        Type = chessPiece.Type;
         Position = position;
         IsWhite = chessPiece.IsWhite;
         Texture = chessPiece.Texture;

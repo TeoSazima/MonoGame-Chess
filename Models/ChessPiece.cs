@@ -2,19 +2,10 @@ using System.Collections.Generic;using Microsoft.Xna.Framework;using Microsoft.X
 
 namespace Chess.Models;
 
-public enum PieceType
-{
-    King,
-    Queen,
-    Rook,
-    Knight,
-    Bishop,
-    Pawn
-}
+
 #nullable enable
 public abstract class ChessPiece
 {
-    public PieceType Type { get; set; }
     public Vector2 Position { get; set; }
     public bool IsWhite { get; set; }
     public Texture2D Texture { get; set; }

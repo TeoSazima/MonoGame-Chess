@@ -8,7 +8,6 @@ public class King : ChessPiece
 
     public King( Vector2 position,bool isWhite, Texture2D texture) : base( position, isWhite, texture)
     {
-        Type = PieceType.King;
         Position = position;
         IsWhite = isWhite;
         Texture = texture;

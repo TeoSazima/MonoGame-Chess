@@ -37,12 +37,12 @@ public class Pawn : ChessPiece
                 
                 // EN PASSANT MOVE LEFT
                 if(Position.X is > 0 and <= 7)
-                    if(grid[(int)Position.X - 1, (int)Position.Y] is Pawn && grid[(int)Position.X - 1, (int)Position.Y].HasMovedTwoAhead)
+                    if(grid[(int)Position.X - 1, (int)Position.Y] is Pawn && grid[(int)Position.X - 1, (int)Position.Y].HasMovedTwoAhead && grid[(int)Position.X - 1, (int)Position.Y].IsWhite != IsWhite)
                         moves.Add(new Vector2(Position.X - 1, (int)Position.Y - 1));
                 
                 // EN PASSANT MOVE RIGHT
                 if(Position.X is >= 0 and < 7)
-                    if(grid[(int)Position.X + 1, (int)Position.Y] is Pawn && grid[(int)Position.X + 1, (int)Position.Y].HasMovedTwoAhead)
+                    if(grid[(int)Position.X + 1, (int)Position.Y] is Pawn && grid[(int)Position.X + 1, (int)Position.Y].HasMovedTwoAhead && grid[(int)Position.X + 1, (int)Position.Y].IsWhite != IsWhite)
                         moves.Add(new Vector2(Position.X + 1, (int)Position.Y - 1));
                 
                 
@@ -67,12 +67,12 @@ public class Pawn : ChessPiece
                 
                 // EN PASSANT MOVE LEFT
                 if(Position.X is > 0 and <= 7)
-                    if(grid[(int)Position.X - 1, (int)Position.Y] is Pawn && grid[(int)Position.X - 1, (int)Position.Y].HasMovedTwoAhead)
+                    if(grid[(int)Position.X - 1, (int)Position.Y] is Pawn && grid[(int)Position.X - 1, (int)Position.Y].HasMovedTwoAhead && grid[(int)Position.X - 1, (int)Position.Y].IsWhite != IsWhite)
                         moves.Add(new Vector2(Position.X - 1, (int)Position.Y + 1));
                 
                 // EN PASSANT MOVE RIGHT
                 if(Position.X is >= 0 and < 7)
-                    if(grid[(int)Position.X + 1, (int)Position.Y] is Pawn && grid[(int)Position.X + 1, (int)Position.Y].HasMovedTwoAhead)
+                    if(grid[(int)Position.X + 1, (int)Position.Y] is Pawn && grid[(int)Position.X + 1, (int)Position.Y].HasMovedTwoAhead && grid[(int)Position.X + 1, (int)Position.Y].IsWhite != IsWhite)
                         moves.Add(new Vector2(Position.X + 1, (int)Position.Y + 1));
                 
                 break;
