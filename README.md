@@ -87,7 +87,7 @@ MonoGame-Chess/
 - [x] Movement and attack logic for all 6 piece types
 - [x] Visual move previews and turn switching
 - [x] Check detection and legal move filtering via board simulation
-- [ ] Checkmate and stalemate detection
+- [x] Checkmate and stalemate detection
 - [ ] Special chess rules (Castling, *En Passant*, Pawn Promotion)
 - [ ] UI overlay (turn indicator, captured pieces, and game-over screen)
 
